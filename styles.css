@@ -1,0 +1,305 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  background: #07111f;
+  color: #f7fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.control-panel {
+  position: relative;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 24px;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(42, 125, 176, 0.16), transparent 28%),
+    #07111f;
+  border-right: 1px solid rgba(160, 196, 216, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(167, 213, 235, 0.3);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 65% 35%, #7bc9ec 0 3px, transparent 4px),
+    linear-gradient(135deg, #18324a, #0b1d30);
+  box-shadow: 0 0 24px rgba(92, 172, 213, 0.12);
+}
+
+.brand p,
+.brand h1 {
+  margin: 0;
+}
+
+.brand p {
+  color: #7da0b5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.brand h1 {
+  margin-top: 3px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.search {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 8px 0 14px;
+  border: 1px solid rgba(153, 191, 211, 0.18);
+  border-radius: 10px;
+  background: rgba(10, 28, 44, 0.82);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.search:focus-within {
+  border-color: rgba(108, 190, 229, 0.64);
+  box-shadow: 0 0 0 3px rgba(78, 158, 200, 0.1);
+}
+
+.search svg {
+  width: 18px;
+  fill: none;
+  stroke: #7897aa;
+  stroke-width: 1.8;
+}
+
+.search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #eef7fc;
+  font-size: 13px;
+}
+
+.search input::placeholder {
+  color: #7890a0;
+}
+
+.search button {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #dcecf4;
+  color: #102536;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #91a9b7;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #65b7dd;
+  box-shadow: 0 0 10px #65b7dd;
+}
+
+.status.error .status-dot {
+  background: #f08b78;
+  box-shadow: 0 0 10px #f08b78;
+}
+
+.map-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.map-stats div {
+  padding: 12px;
+  border: 1px solid rgba(153, 191, 211, 0.11);
+  border-radius: 9px;
+  background: rgba(12, 31, 48, 0.5);
+}
+
+.map-stats span,
+.map-stats strong {
+  display: block;
+}
+
+.map-stats span {
+  margin-bottom: 5px;
+  color: #7690a0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.map-stats strong {
+  color: #bcd5e3;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.location-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 1px solid rgba(153, 191, 211, 0.16);
+  border-radius: 9px;
+  background: transparent;
+  color: #bcd2df;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.location-button:hover {
+  border-color: rgba(153, 191, 211, 0.35);
+  background: rgba(153, 191, 211, 0.06);
+}
+
+.location-button svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.map-wrap,
+#map {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #071522;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: #071522;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 16, 27, 0.78) !important;
+  color: #78909d;
+  font-size: 9px;
+}
+
+.leaflet-control-attribution a {
+  color: #9ebcca;
+}
+
+.leaflet-bar {
+  border: 0 !important;
+  box-shadow: none;
+}
+
+.zoom-controls {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 800;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid rgba(160, 196, 216, 0.16);
+  border-radius: 9px;
+  background: rgba(7, 17, 31, 0.92);
+}
+
+.zoom-controls button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #dceaf1;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.zoom-controls button + button {
+  border-top: 1px solid rgba(160, 196, 216, 0.12);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0b1b2b;
+  color: #edf6fa;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(520px, 1fr);
+  }
+
+  .control-panel {
+    min-height: 230px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(160, 196, 216, 0.12);
+  }
+
+  .map-stats,
+  .status {
+    display: none;
+  }
+
+  .location-button {
+    margin-top: auto;
+  }
+
+  .map-wrap,
+  #map {
+    height: 520px;
+  }
+}
